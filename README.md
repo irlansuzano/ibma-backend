@@ -1,29 +1,22 @@
-# IBMA - Sistema de Gestão Eclesiástica
+# IBMA - Backend
 
-Este é o backend do sistema IBMA, desenvolvido com Spring Boot.
+Este é o backend do sistema IBMA (Igreja Batista Missão Avivada), desenvolvido com Spring Boot.
+
+Para a documentação completa do projeto (Frontend + Backend), consulte o [README principal na raiz do repositório](../README.md).
 
 ## Tecnologias
 - Java 25
-- Spring Boot 4.2.0 (Note: Verificado no pom.xml original)
+- Spring Boot 3.4.x
+- Spring Security + JWT
 - Spring Data JPA
-- H2 Database (Desenvolvimento)
-- PostgreSQL (Produção)
+- PostgreSQL / H2 Database
 - Lombok
 - Jakarta Validation
 
-## Configuração de Desenvolvimento
+## Execução
 1. Certifique-se de ter o JDK 25 instalado.
-2. O banco de dados H2 está configurado para rodar em memória.
-3. Console do H2 disponível em: `http://localhost:8080/h2-console`
-   - JDBC URL: `jdbc:h2:mem:ibmadb`
-   - User: `sa`
-   - Password: (vazio)
+2. Configure o banco de dados em `src/main/resources/application.properties`.
+3. Execute `./mvnw spring-boot:run`.
 
-## Endpoints Principais
-- `GET /api/events`: Lista todos os eventos.
-- `GET /api/events/favorites`: Lista eventos em destaque.
-- `POST /api/events`: Cria um novo evento.
-- `DELETE /api/events/{id}`: Remove um evento.
-
-## Integração com Frontend
-O CORS está configurado para permitir requisições de `http://localhost:5173`.
+## Testes
+Execute `./mvnw test` para rodar a suíte de testes automatizados.

@@ -24,27 +24,6 @@ public class DataInitializerConfig {
     @Bean
     public CommandLineRunner initData() {
         return args -> {
-//            // Garantir que exista pelo menos um administrador
-//            if (userService.findByEmail("admin@ibma.com.br").isEmpty()) {
-//                User admin = User.builder()
-//                        .name("Administrador")
-//                        .email("admin@ibma.com.br")
-//                        .password("admin123") // Será codificado pelo UserService.save()
-//                        .role(User.Role.ADMIN)
-//                        .build();
-//                userService.save(admin);
-//                System.out.println("[DEBUG_LOG] Usuário administrador padrão criado: admin@ibma.com.br / admin123");
-//            }
-//
-//            // Auto-repair: Codificar senhas em texto plano inseridas manualmente no banco
-//            userService.findAll().forEach(user -> {
-//                String password = user.getPassword();
-//                if (password != null && !password.isEmpty() && !isBCrypt(password)) {
-//                    System.out.println("[DEBUG_LOG] Corrigindo senha em texto plano para o usuário: " + user.getEmail());
-//                    user.setPassword(password); // O UserService.save() irá codificar
-//                    userService.save(user);
-//                }
-//            });
         };
     }
 
